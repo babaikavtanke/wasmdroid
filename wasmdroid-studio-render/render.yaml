@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: wasmdroid-studio
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    headers:
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin-allow-popups
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
